@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Web Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        font-family: "Courier New", monospace;
+        background: #0f172a;
+        color: #e5e7eb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .terminal, .welcome {
+        width: 90%;
+        max-width: 900px;
+        height: 90vh;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.6);
+        text-align: center;
+    }
+
+    .terminal {
+        background: #020617;
+        display: none; /* Hidden initially */
+        overflow-y: auto;
+    }
+
+    .welcome {
+        background: #0f172a;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: #38bdf8;
+    }
+
+    .header {
+        color: #22c55e;
+        margin-bottom: 15px;
+        font-size: 1.5em;
+    }
+
+    .output {
+        white-space: pre-wrap;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        text-align: left;
+    }
+
+    .command-list button, .welcome button {
+        background: transparent;
+        border: 1px solid #22c55e;
+        color: #22c55e;
+        padding: 8px 16px;
+        margin: 6px;
+        cursor: pointer;
+        border-radius: 5px;
+        font-family: inherit;
+    }
+
+    .command-list button:hover, .welcome button:hover {
+        background: #22c55e;
+        color: #020617;
+    }
+
+    .footer {
+        margin-top: 30px;
+        font-size: 0.9em;
+        color: #94a3b8;
+        text-align: center;
+    }
+
+    .profile-pic {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        border: 2px solid #22c55e;
+        margin: 10px 0;
+        object-fit: cover;
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+<div class="welcome" id="welcomePage">
+    <h1>Welcome to My Portfolio!</h1>
+    <p>Hello! I am Greatchen Quinones. Click below to explore my interactive portfolio.</p>
+    <button onclick="enterPortfolio()">Enter Portfolio</button>
+</div>
+
+<!-- MAIN TERMINAL PORTFOLIO -->
+<div class="terminal" id="portfolio">
+    <div class="header">
+        My portfolio
+    </div>
+
+    <div id="output" class="output">
+Click a command below to view my portfolio.
+    </div>
+
+    <div class="command-list">
+        <button onclick="showAbout()">About me</button>
+        <button onclick="showSkills()">Skills</button>
+        <button onclick="showProjects()">Projects</button>
+        <button onclick="showReflection()">Reflection</button>
+        <button onclick="clearScreen()">Clear</button>
+    </div>
+
+    <div class="footer">
+         My Interactive Portfolio • HTML | CSS | JavaScript
+    </div>
+</div>
+
+<script>
+const output = document.getElementById("output");
+const welcomePage = document.getElementById("welcomePage");
+const portfolio = document.getElementById("portfolio");
+
+function enterPortfolio() {
+    welcomePage.style.display = "none";
+    portfolio.style.display = "block";
+}
+
+function showAbout() {
+    output.innerHTML = `
+[ ABOUT ME ]
+
+<img src="https://percivalparticipations.com/images/wizard/female.png"
+     alt="Profile Picture"
+     class="profile-pic">
+
+Hello! I am <strong>Greatchen Quinones</strong>, a student who is learning programming and technology to improve my skills and prepare for future work in the IT field.
+
+<b>Biggest Accomplishment:</b>
+- My proudest achievement is being able to create simple systems, learning how to write organized code and understand how systems work.
+
+<b>Area of Interest:</b>
+- Web Development Technologies
+- Databases
+
+<b>Goal:</b>
+- To become a Web Developer and create useful applications.
+`;
+}
+
+function showSkills() {
+    output.textContent = `
+[ SKILLS ]
+
+Programming Languages:
+- HTML
+- CSS
+- JavaScript
+
+Tools & Platforms:
+- VS Code
+- Git & GitHub
+- Firebase (Basic)
+`;
+}
+
+function showProjects() {
+    output.textContent = `
+[ PROJECTS ]
+
+1. Bus Tracking and Monitoring System
+Type: Academic Project
+Role: Frontend Developer & UI Designer
+Technologies Used:
+- HTML
+- CSS
+- JavaScript
+
+Description: A system designed to monitor and track public transit using GPS.
+
+2. Student Web Portfolio
+Type: Academic / Personal Project
+Role: Designer & Developer
+Technologies Used:
+- HTML
+- CSS
+- JavaScript
+
+Description: An interactive personal portfolio that presents my skills, projects, and goals.
+
+3. Simple CRUD Application
+Type: Academic Project
+Role: Student Developer
+Technologies Used:
+- JavaScript
+- Firebase
+
+Description: A basic application that allows users to create, read, update, and delete data.
+
+4. School System Prototype
+Type: Academic Project
+Role: UI Designer
+Technologies Used:
+- HTML
+- CSS
+
+Description: A prototype interface for a school information system.
+`;
+}
+
+function showReflection() {
+    output.textContent = `
+[ REFLECTION ]
+
+a. What technologies did you use and why?
+- I used HTML to create the structure, CSS to make it look good, and JavaScript to make the buttons show the content only when clicked.
+
+b. Which parts were easiest?
+- Writing about myself and arranging the layout was the easiest because I am comfortable with HTML and CSS.
+
+c. Which parts were most challenging?
+- The hardest part was using JavaScript to make the sections appear when the buttons are pressed.
+
+d. Technologies you want to learn:
+- I want to learn React, Node.js, databases, and mobile app development.
+
+e. Future applications:
+- I want to build useful applications such as online systems that can help people manage tasks, payments, or information easily.
+`;
+}
+
+function clearScreen() {
+
+    portfolio.style.display = "none";
+    welcomePage.style.display = "flex";
+}
+
+</script>
+
+</body>
+</html>
